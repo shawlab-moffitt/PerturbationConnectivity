@@ -1,0 +1,1117 @@
+{
+ "archives": [
+  "GPSAdb-2026.10.22-counts-D10001-D10400.zip",
+  "GPSAdb-2026.10.22-counts-D10401-D10818.zip",
+  "GPSAdb-2026.10.22-counts-D10820-D20381.zip",
+  "GPSAdb-2026.10.22-counts-D20382-D20804.zip",
+  "GPSAdb-2026.10.22-counts-D20805-D21226.zip",
+  "GPSAdb-2026.10.22-counts-D21227-D21648.zip",
+  "GPSAdb-2026.10.22-counts-D21649-D22076.zip",
+  "GPSAdb-2026.10.22-counts-D22077-D22542.zip",
+  "GPSAdb-2026.10.22-counts-D22543-D23038.zip",
+  "GPSAdb-2026.10.22-counts-D23039-D23552.zip",
+  "GPSAdb-2026.10.22-counts-D23553-D24127.zip",
+  "GPSAdb-2026.10.22-counts-D24128-D24682.zip",
+  "GPSAdb-2026.10.22-counts-D24683-D25298.zip",
+  "GPSAdb-2026.10.22-counts-D25299-D25857.zip",
+  "GPSAdb-2026.10.22-counts-D25858-D26368.zip",
+  "GPSAdb-2026.10.22-counts-D26369-D26860.zip",
+  "GPSAdb-2026.10.22-counts-D26861-D27360.zip",
+  "GPSAdb-2026.10.22-counts-D27361-D27825.zip",
+  "GPSAdb-2026.10.22-counts-D27827-D28278.zip",
+  "GPSAdb-2026.10.22-counts-D28279-D28350.zip"
+ ],
+ "encode_datasets": 555,
+ "encode_genes": 349,
+ "encode_edges": 3417,
+ "shared_control_excess": {
+  "Hep G2 KO": {
+   "corrected": -0.08475927027508307,
+   "uncorrected": 7.340387341332696
+  },
+  "Hep G2 shRNA": {
+   "corrected": -0.3533858086063181,
+   "uncorrected": 4.6840723781928295
+  },
+  "K-562 KO": {
+   "corrected": 0.0,
+   "uncorrected": 12.75607128717284
+  },
+  "K-562 shRNA": {
+   "corrected": 0.08610401979019194,
+   "uncorrected": 4.509425164350703
+  }
+ },
+ "same_gene_top5pct": {
+  "uncorrected": [
+   133,
+   0.40601503759398494
+  ],
+  "corrected": [
+   133,
+   0.556390977443609
+  ]
+ },
+ "edges_in_both_lines": {
+  "DD": {
+   "observed": 4,
+   "chance": 7.42
+  },
+  "UU": {
+   "observed": 6,
+   "chance": 5.11
+  },
+  "DU/UD": {
+   "observed": 7,
+   "chance": 8.24
+  }
+ },
+ "tal1_levels_vs_addback": {
+  "DD": {
+   "genes": 13,
+   "measured": 10,
+   "as_predicted": 6
+  },
+  "UU": {
+   "genes": 33,
+   "measured": 29,
+   "as_predicted": 7
+  },
+  "DU": {
+   "genes": 7,
+   "measured": 7,
+   "as_predicted": 6
+  },
+  "UD": {
+   "genes": 65,
+   "measured": 46,
+   "as_predicted": 37
+  }
+ },
+ "top_antagonist_pair": [
+  "TAL1",
+  "TCF3",
+  2.404,
+  1.595,
+  3.213
+ ],
+ "fall_on_addback": {
+  "score>2": 0.712,
+  "score<-2": 0.495
+ },
+ "TCF3_TCF12_are_TAL1_top_two": {
+  "batch_corrected": 0.983,
+  "uncorrected": 0.946
+ },
+ "network": {
+  "nodes": 1254,
+  "genes": 475,
+  "curated_TFs": 327,
+  "curated_nodes": 823,
+  "cell_lines": 443
+ },
+ "small_study_null": {
+  "pairs": 1415,
+  "studies": 499,
+  "median_opposing": -0.032,
+  "median_concordant": 0.359
+ },
+ "pairs_tested_same_line": 8091,
+ "pairs_FDR10": [
+  [
+   "EPAS1",
+   "SNAI1",
+   "CT27",
+   "same direction",
+   false
+  ],
+  [
+   "CTNNB1",
+   "RUVBL1",
+   "Hep G2",
+   "same direction",
+   false
+  ]
+ ],
+ "small_batch_scan": {
+  "pairs": 65,
+  "FDR10_opposing": 0,
+  "top": [
+   [
+    "NFKB2",
+    "RELA",
+    "GM12878",
+    0.204,
+    0.158,
+    0.026
+   ],
+   [
+    "PKM",
+    "TP53",
+    "HUVEC-C",
+    0.158,
+    0.223,
+    0.037
+   ],
+   [
+    "NFKB1",
+    "RELA",
+    "GM12878",
+    0.157,
+    0.133,
+    0.037
+   ],
+   [
+    "HDAC2",
+    "HDAC3",
+    "HAP1",
+    0.123,
+    0.132,
+    0.054
+   ],
+   [
+    "RELA",
+    "TP53",
+    "IMR-90",
+    0.088,
+    0.404,
+    0.074
+   ],
+   [
+    "HNRNPA1",
+    "PKM",
+    "K-562",
+    0.062,
+    0.105,
+    0.102
+   ],
+   [
+    "HAND2",
+    "MYCN",
+    "LA-N-5",
+    0.043,
+    0.245,
+    0.13
+   ],
+   [
+    "CREB5",
+    "PPARA",
+    "RPTECs",
+    0.039,
+    0.172,
+    0.138
+   ],
+   [
+    "HDAC1",
+    "HDAC3",
+    "HAP1",
+    0.033,
+    0.36,
+    0.148
+   ],
+   [
+    "PAX9",
+    "SOX2",
+    "NOK",
+    0.021,
+    0.219,
+    0.182
+   ],
+   [
+    "SOX17",
+    "WT1",
+    "hTERT FT282",
+    0.019,
+    0.298,
+    0.187
+   ],
+   [
+    "MECOM",
+    "SOX17",
+    "OVCAR-4",
+    0.017,
+    0.296,
+    0.19
+   ]
+  ]
+ },
+ "known_complexes": {
+  "antagonists": 13,
+  "partners": 15,
+  "auc": 0.944,
+  "p": 3.722154122749098e-05,
+  "antagonists_leaning_opposing": 10,
+  "partners_leaning_same": 15
+ },
+ "opposing_in_every_line": {
+  "pairs_tested": 721,
+  "observed": 110,
+  "chance": 109.0,
+  "p": 0.4550898203592814
+ },
+ "repeat_HepG2_vs_K562": {
+  "pairs": 324,
+  "spearman": 0.011,
+  "p": 0.843
+ },
+ "triads": {
+  "all": 164,
+  "curated_only": [
+   [
+    "KDM5B",
+    "E2F3",
+    "POU6F1",
+    "ESF"
+   ],
+   [
+    "FOXA2",
+    "HESX1",
+    "LIN28A",
+    "hESCs"
+   ],
+   [
+    "E2F3",
+    "KDM5B",
+    "TCFL5",
+    "ESF"
+   ],
+   [
+    "TCF3",
+    "GATA3",
+    "TAL1",
+    "JURKAT"
+   ],
+   [
+    "E2F3",
+    "KDM5B",
+    "THAP5",
+    "ESF"
+   ],
+   [
+    "E2F3",
+    "TCFL5",
+    "THAP5",
+    "ESF"
+   ]
+  ]
+ },
+ "families": [
+  {
+   "family": "TAL1 and E-proteins",
+   "members_in_network": "LDB1 (6T-CEM); TCF4 (A-673); GATA3 (CCRF-CEM); GATA3 (CD4 positive T cells); GATA3 (HTR-8/SVneo); GATA3 (JURKAT); LMO1 (JURKAT); TAL1 (JURKAT); TCF12 (JURKAT); TCF3 (JURKAT); LDB1 (K-562); LMO1 (KELLY); GATA3 (MCF7); GATA3 (MONO-MAC-1); TCF3 (NPCs); GATA3 (T-47D); TCF3 (hESCs)",
+   "pairs_testable": 10
+  },
+  {
+   "family": "NF-kB",
+   "members_in_network": "NFKB1 (GM12878); NFKB2 (GM12878); RELA (GM12878); RELA (HCT 116); RELA (IMR-90); RELA (K-562); NFKB2 (KMS-11); RELA (MDA-MB-231); RELB (MDA-MB-231); NFKB2 (MM1.S); RELB (SW480); RELA (TL-Om1); NFKB2 (U-2 OS); RELB (U-2 OS); RELA (hSAEC)",
+   "pairs_testable": 5,
+   "small_batches": [
+    [
+     "NFKB2",
+     "RELB",
+     "U-2 OS",
+     -0.0,
+     0.351,
+     0.26,
+     0.51
+    ],
+    [
+     "RELA",
+     "RELB",
+     "MDA-MB-231",
+     -0.02,
+     0.159,
+     0.411,
+     0.84
+    ],
+    [
+     "NFKB1",
+     "NFKB2",
+     "GM12878",
+     -0.039,
+     0.613,
+     0.543,
+     0.177
+    ],
+    [
+     "NFKB1",
+     "REL",
+     "GM12878",
+     0.082,
+     0.265,
+     0.079,
+     0.668
+    ],
+    [
+     "NFKB1",
+     "RELA",
+     "GM12878",
+     0.157,
+     0.133,
+     0.037,
+     0.876
+    ],
+    [
+     "NFKB2",
+     "REL",
+     "GM12878",
+     0.005,
+     0.519,
+     0.234,
+     0.281
+    ],
+    [
+     "NFKB2",
+     "RELA",
+     "GM12878",
+     0.204,
+     0.158,
+     0.026,
+     0.841
+    ],
+    [
+     "REL",
+     "RELA",
+     "GM12878",
+     0.079,
+     0.186,
+     0.08,
+     0.799
+    ]
+   ]
+  }
+ ],
+ "opposing_pair_set_sizes": [
+  {
+   "pair": "STAT1 vs ZNF800",
+   "cell_line": "K-562",
+   "opposing_score": 0.712,
+   "DD": 3,
+   "UU": 5,
+   "DU": 113,
+   "UD": 470,
+   "opposing_total": 583,
+   "background": 9816
+  },
+  {
+   "pair": "SP2 vs ZNF800",
+   "cell_line": "K-562",
+   "opposing_score": 0.585,
+   "DD": 4,
+   "UU": 8,
+   "DU": 125,
+   "UD": 367,
+   "opposing_total": 492,
+   "background": 9788
+  },
+  {
+   "pair": "HOXB8 vs TFAP2A",
+   "cell_line": "HCT 116",
+   "opposing_score": 0.528,
+   "DD": 9,
+   "UU": 1,
+   "DU": 14,
+   "UD": 36,
+   "opposing_total": 50,
+   "background": 11728
+  },
+  {
+   "pair": "FOXO1 vs TP53",
+   "cell_line": "HUVEC-C",
+   "opposing_score": 0.429,
+   "DD": 34,
+   "UU": 14,
+   "DU": 43,
+   "UD": 105,
+   "opposing_total": 148,
+   "background": 11392
+  },
+  {
+   "pair": "KDM5B vs POU6F1",
+   "cell_line": "ESF",
+   "opposing_score": 0.428,
+   "DD": 0,
+   "UU": 0,
+   "DU": 65,
+   "UD": 28,
+   "opposing_total": 93,
+   "background": 11616
+  },
+  {
+   "pair": "E2F1 vs YY1",
+   "cell_line": "MSCs",
+   "opposing_score": 0.428,
+   "DD": 2,
+   "UU": 0,
+   "DU": 56,
+   "UD": 18,
+   "opposing_total": 74,
+   "background": 11591
+  },
+  {
+   "pair": "DNMT1 vs IRF9",
+   "cell_line": "THP-1",
+   "opposing_score": 0.41,
+   "DD": 74,
+   "UU": 145,
+   "DU": 547,
+   "UD": 361,
+   "opposing_total": 908,
+   "background": 11022
+  },
+  {
+   "pair": "ESRRA vs HOXB8",
+   "cell_line": "HCT 116",
+   "opposing_score": 0.4,
+   "DD": 0,
+   "UU": 1,
+   "DU": 19,
+   "UD": 13,
+   "opposing_total": 32,
+   "background": 11782
+  },
+  {
+   "pair": "FOXO1 vs KLF6",
+   "cell_line": "HUVEC-C",
+   "opposing_score": 0.381,
+   "DD": 20,
+   "UU": 12,
+   "DU": 70,
+   "UD": 73,
+   "opposing_total": 143,
+   "background": 11274
+  },
+  {
+   "pair": "HLF vs ZHX2",
+   "cell_line": "786-O",
+   "opposing_score": 0.376,
+   "DD": 32,
+   "UU": 30,
+   "DU": 124,
+   "UD": 151,
+   "opposing_total": 275,
+   "background": 11625
+  },
+  {
+   "pair": "EPAS1 vs NR4A1",
+   "cell_line": "MCF7",
+   "opposing_score": 0.361,
+   "DD": 3,
+   "UU": 4,
+   "DU": 24,
+   "UD": 2,
+   "opposing_total": 26,
+   "background": 11278
+  },
+  {
+   "pair": "ATF6 vs E2F1",
+   "cell_line": "MSCs",
+   "opposing_score": 0.36,
+   "DD": 13,
+   "UU": 5,
+   "DU": 17,
+   "UD": 61,
+   "opposing_total": 78,
+   "background": 11032
+  },
+  {
+   "pair": "MAZ vs STAT6",
+   "cell_line": "K-562",
+   "opposing_score": 0.358,
+   "DD": 5,
+   "UU": 5,
+   "DU": 38,
+   "UD": 20,
+   "opposing_total": 58,
+   "background": 10563
+  },
+  {
+   "pair": "MYC vs ZEB1",
+   "cell_line": "MDA-MB-231",
+   "opposing_score": 0.346,
+   "DD": 2,
+   "UU": 2,
+   "DU": 24,
+   "UD": 18,
+   "opposing_total": 42,
+   "background": 11521
+  },
+  {
+   "pair": "HOXB13 vs JUN",
+   "cell_line": "PC-3",
+   "opposing_score": 0.34,
+   "DD": 7,
+   "UU": 19,
+   "DU": 15,
+   "UD": 41,
+   "opposing_total": 56,
+   "background": 11917
+  },
+  {
+   "pair": "E2F3 vs KDM5B",
+   "cell_line": "ESF",
+   "opposing_score": 0.339,
+   "DD": 1,
+   "UU": 7,
+   "DU": 9,
+   "UD": 97,
+   "opposing_total": 106,
+   "background": 11617
+  },
+  {
+   "pair": "SMARCA4 vs SUZ12",
+   "cell_line": "K-562",
+   "opposing_score": 0.327,
+   "DD": 0,
+   "UU": 4,
+   "DU": 52,
+   "UD": 1,
+   "opposing_total": 53,
+   "background": 11102
+  },
+  {
+   "pair": "TEAD2 vs ZNF800",
+   "cell_line": "K-562",
+   "opposing_score": 0.325,
+   "DD": 1,
+   "UU": 11,
+   "DU": 79,
+   "UD": 79,
+   "opposing_total": 158,
+   "background": 9719
+  },
+  {
+   "pair": "MEIS2 vs MYC",
+   "cell_line": "hNSC",
+   "opposing_score": 0.319,
+   "DD": 8,
+   "UU": 9,
+   "DU": 9,
+   "UD": 58,
+   "opposing_total": 67,
+   "background": 11743
+  },
+  {
+   "pair": "HES4 vs HOXB9",
+   "cell_line": "A549",
+   "opposing_score": 0.306,
+   "DD": 11,
+   "UU": 5,
+   "DU": 15,
+   "UD": 24,
+   "opposing_total": 39,
+   "background": 11974
+  },
+  {
+   "pair": "MEF2C vs YBX1",
+   "cell_line": "MOLM-13",
+   "opposing_score": 0.299,
+   "DD": 13,
+   "UU": 8,
+   "DU": 23,
+   "UD": 26,
+   "opposing_total": 49,
+   "background": 10457
+  },
+  {
+   "pair": "FOXA2 vs LIN28A",
+   "cell_line": "hESCs",
+   "opposing_score": 0.298,
+   "DD": 102,
+   "UU": 58,
+   "DU": 211,
+   "UD": 315,
+   "opposing_total": 526,
+   "background": 12085
+  },
+  {
+   "pair": "LIN28B vs YY1",
+   "cell_line": "Hep G2",
+   "opposing_score": 0.297,
+   "DD": 18,
+   "UU": 9,
+   "DU": 138,
+   "UD": 20,
+   "opposing_total": 158,
+   "background": 10832
+  },
+  {
+   "pair": "KMT2A vs MYC",
+   "cell_line": "U-2 OS",
+   "opposing_score": 0.297,
+   "DD": 39,
+   "UU": 60,
+   "DU": 490,
+   "UD": 394,
+   "opposing_total": 884,
+   "background": 12420
+  },
+  {
+   "pair": "MYC vs TET1",
+   "cell_line": "MDA-MB-231",
+   "opposing_score": 0.289,
+   "DD": 5,
+   "UU": 5,
+   "DU": 26,
+   "UD": 9,
+   "opposing_total": 35,
+   "background": 11330
+  },
+  {
+   "pair": "TCF3 vs TP53",
+   "cell_line": "NPCs",
+   "opposing_score": 0.288,
+   "DD": 51,
+   "UU": 147,
+   "DU": 185,
+   "UD": 304,
+   "opposing_total": 489,
+   "background": 11391
+  },
+  {
+   "pair": "FOXA2 vs HESX1",
+   "cell_line": "hESCs",
+   "opposing_score": 0.283,
+   "DD": 4,
+   "UU": 11,
+   "DU": 23,
+   "UD": 28,
+   "opposing_total": 51,
+   "background": 12015
+  },
+  {
+   "pair": "TCF7L2 vs TFAP2A",
+   "cell_line": "HCT 116",
+   "opposing_score": 0.281,
+   "DD": 88,
+   "UU": 104,
+   "DU": 154,
+   "UD": 577,
+   "opposing_total": 731,
+   "background": 11421
+  },
+  {
+   "pair": "MGA vs TP53",
+   "cell_line": "MOLM-13",
+   "opposing_score": 0.281,
+   "DD": 9,
+   "UU": 70,
+   "DU": 99,
+   "UD": 43,
+   "opposing_total": 142,
+   "background": 9981
+  },
+  {
+   "pair": "ASCL1 vs TP53",
+   "cell_line": "SH-SY5Y",
+   "opposing_score": 0.278,
+   "DD": 43,
+   "UU": 123,
+   "DU": 163,
+   "UD": 41,
+   "opposing_total": 204,
+   "background": 11948
+  },
+  {
+   "pair": "ZNF143 vs ZNF800",
+   "cell_line": "K-562",
+   "opposing_score": 0.272,
+   "DD": 59,
+   "UU": 119,
+   "DU": 355,
+   "UD": 291,
+   "opposing_total": 646,
+   "background": 9774
+  },
+  {
+   "pair": "ATF3 vs MAZ",
+   "cell_line": "K-562",
+   "opposing_score": 0.271,
+   "DD": 5,
+   "UU": 5,
+   "DU": 8,
+   "UD": 51,
+   "opposing_total": 59,
+   "background": 10557
+  },
+  {
+   "pair": "CEBPD vs ESR1",
+   "cell_line": "MCF7",
+   "opposing_score": 0.264,
+   "DD": 22,
+   "UU": 25,
+   "DU": 64,
+   "UD": 29,
+   "opposing_total": 93,
+   "background": 11759
+  },
+  {
+   "pair": "E2F1 vs RB1",
+   "cell_line": "PC-3",
+   "opposing_score": 0.258,
+   "DD": 187,
+   "UU": 74,
+   "DU": 213,
+   "UD": 403,
+   "opposing_total": 616,
+   "background": 11743
+  },
+  {
+   "pair": "CXXC1 vs MITF",
+   "cell_line": "K-562",
+   "opposing_score": 0.254,
+   "DD": 9,
+   "UU": 1,
+   "DU": 9,
+   "UD": 41,
+   "opposing_total": 50,
+   "background": 10825
+  },
+  {
+   "pair": "ERF vs KDM5B",
+   "cell_line": "ESF",
+   "opposing_score": 0.25,
+   "DD": 1,
+   "UU": 4,
+   "DU": 44,
+   "UD": 112,
+   "opposing_total": 156,
+   "background": 11543
+  },
+  {
+   "pair": "MAFF vs TET1",
+   "cell_line": "MDA-MB-231",
+   "opposing_score": 0.247,
+   "DD": 7,
+   "UU": 9,
+   "DU": 16,
+   "UD": 47,
+   "opposing_total": 63,
+   "background": 11096
+  },
+  {
+   "pair": "KLF2 vs SREBF2",
+   "cell_line": "HUVEC-C",
+   "opposing_score": 0.244,
+   "DD": 17,
+   "UU": 49,
+   "DU": 78,
+   "UD": 131,
+   "opposing_total": 209,
+   "background": 11374
+  },
+  {
+   "pair": "ERF vs GATA1",
+   "cell_line": "K-562",
+   "opposing_score": 0.24,
+   "DD": 3,
+   "UU": 2,
+   "DU": 47,
+   "UD": 47,
+   "opposing_total": 94,
+   "background": 11033
+  },
+  {
+   "pair": "AR vs ASCL1",
+   "cell_line": "LNCaP clone FGC",
+   "opposing_score": 0.239,
+   "DD": 4,
+   "UU": 2,
+   "DU": 24,
+   "UD": 23,
+   "opposing_total": 47,
+   "background": 10950
+  },
+  {
+   "pair": "GATA3 vs TCF3",
+   "cell_line": "JURKAT",
+   "opposing_score": 0.236,
+   "DD": 73,
+   "UU": 9,
+   "DU": 115,
+   "UD": 68,
+   "opposing_total": 183,
+   "background": 11818
+  },
+  {
+   "pair": "EPAS1 vs YBX1",
+   "cell_line": "786-O",
+   "opposing_score": 0.233,
+   "DD": 15,
+   "UU": 29,
+   "DU": 18,
+   "UD": 38,
+   "opposing_total": 56,
+   "background": 11512
+  },
+  {
+   "pair": "NR4A1 vs SETDB1",
+   "cell_line": "MCF7",
+   "opposing_score": 0.23,
+   "DD": 2,
+   "UU": 14,
+   "DU": 6,
+   "UD": 14,
+   "opposing_total": 20,
+   "background": 11497
+  },
+  {
+   "pair": "KDM5B vs PITX2",
+   "cell_line": "iPSCs",
+   "opposing_score": 0.229,
+   "DD": 12,
+   "UU": 13,
+   "DU": 109,
+   "UD": 23,
+   "opposing_total": 132,
+   "background": 12085
+  },
+  {
+   "pair": "USF2 vs ZNF800",
+   "cell_line": "K-562",
+   "opposing_score": 0.228,
+   "DD": 48,
+   "UU": 73,
+   "DU": 559,
+   "UD": 11,
+   "opposing_total": 570,
+   "background": 9902
+  },
+  {
+   "pair": "GATA1 vs MITF",
+   "cell_line": "K-562",
+   "opposing_score": 0.224,
+   "DD": 32,
+   "UU": 3,
+   "DU": 118,
+   "UD": 298,
+   "opposing_total": 416,
+   "background": 10966
+  },
+  {
+   "pair": "ADNP vs ESRRA",
+   "cell_line": "HCT 116",
+   "opposing_score": 0.222,
+   "DD": 3,
+   "UU": 10,
+   "DU": 17,
+   "UD": 124,
+   "opposing_total": 141,
+   "background": 11819
+  },
+  {
+   "pair": "DLX1 vs MAZ",
+   "cell_line": "K-562",
+   "opposing_score": 0.22,
+   "DD": 2,
+   "UU": 10,
+   "DU": 12,
+   "UD": 67,
+   "opposing_total": 79,
+   "background": 10585
+  },
+  {
+   "pair": "KLF2 vs MAZ",
+   "cell_line": "K-562",
+   "opposing_score": 0.22,
+   "DD": 5,
+   "UU": 21,
+   "DU": 40,
+   "UD": 138,
+   "opposing_total": 178,
+   "background": 10556
+  },
+  {
+   "pair": "E2F3 vs TCFL5",
+   "cell_line": "ESF",
+   "opposing_score": 0.219,
+   "DD": 4,
+   "UU": 6,
+   "DU": 5,
+   "UD": 50,
+   "opposing_total": 55,
+   "background": 12494
+  },
+  {
+   "pair": "MAFF vs ZEB1",
+   "cell_line": "MDA-MB-231",
+   "opposing_score": 0.219,
+   "DD": 16,
+   "UU": 14,
+   "DU": 8,
+   "UD": 61,
+   "opposing_total": 69,
+   "background": 11296
+  },
+  {
+   "pair": "ETV4 vs HOXB13",
+   "cell_line": "PC-3",
+   "opposing_score": 0.217,
+   "DD": 10,
+   "UU": 9,
+   "DU": 24,
+   "UD": 12,
+   "opposing_total": 36,
+   "background": 11986
+  },
+  {
+   "pair": "CEBPD vs GATA3",
+   "cell_line": "MCF7",
+   "opposing_score": 0.216,
+   "DD": 29,
+   "UU": 12,
+   "DU": 45,
+   "UD": 25,
+   "opposing_total": 70,
+   "background": 11619
+  },
+  {
+   "pair": "CIC vs POU5F1",
+   "cell_line": "H9",
+   "opposing_score": 0.209,
+   "DD": 247,
+   "UU": 363,
+   "DU": 781,
+   "UD": 1076,
+   "opposing_total": 1857,
+   "background": 11385
+  },
+  {
+   "pair": "FOXP1 vs HOXB9",
+   "cell_line": "A549",
+   "opposing_score": 0.208,
+   "DD": 66,
+   "UU": 40,
+   "DU": 104,
+   "UD": 142,
+   "opposing_total": 246,
+   "background": 11548
+  },
+  {
+   "pair": "ESRRA vs MEF2C",
+   "cell_line": "iPSCs",
+   "opposing_score": 0.205,
+   "DD": 37,
+   "UU": 79,
+   "DU": 203,
+   "UD": 50,
+   "opposing_total": 253,
+   "background": 11838
+  },
+  {
+   "pair": "NFKB2 vs RELA",
+   "cell_line": "GM12878",
+   "opposing_score": 0.204,
+   "DD": 3,
+   "UU": 35,
+   "DU": 16,
+   "UD": 28,
+   "opposing_total": 44,
+   "background": 11125
+  },
+  {
+   "pair": "TP53 vs YBX1",
+   "cell_line": "HUVEC-C",
+   "opposing_score": 0.204,
+   "DD": 18,
+   "UU": 15,
+   "DU": 58,
+   "UD": 16,
+   "opposing_total": 74,
+   "background": 11232
+  },
+  {
+   "pair": "HSF1 vs MYBL1",
+   "cell_line": "hMSC-TERT4",
+   "opposing_score": 0.197,
+   "DD": 73,
+   "UU": 67,
+   "DU": 108,
+   "UD": 191,
+   "opposing_total": 299,
+   "background": 11606
+  },
+  {
+   "pair": "TAL1 vs TCF3",
+   "cell_line": "JURKAT",
+   "opposing_score": 0.187,
+   "DD": 16,
+   "UU": 100,
+   "DU": 22,
+   "UD": 141,
+   "opposing_total": 163,
+   "background": 11840
+  },
+  {
+   "pair": "NFKB1 vs RELA",
+   "cell_line": "GM12878",
+   "opposing_score": 0.157,
+   "DD": 11,
+   "UU": 18,
+   "DU": 20,
+   "UD": 12,
+   "opposing_total": 32,
+   "background": 11111
+  },
+  {
+   "pair": "MAZ vs MYBL1",
+   "cell_line": "hMSC-TERT4",
+   "opposing_score": 0.129,
+   "DD": 137,
+   "UU": 94,
+   "DU": 130,
+   "UD": 132,
+   "opposing_total": 262,
+   "background": 11600
+  },
+  {
+   "pair": "E2F3 vs THAP5",
+   "cell_line": "ESF",
+   "opposing_score": 0.124,
+   "DD": 8,
+   "UU": 2,
+   "DU": 1,
+   "UD": 30,
+   "opposing_total": 31,
+   "background": 12493
+  },
+  {
+   "pair": "ARID5B vs TCF12",
+   "cell_line": "JURKAT",
+   "opposing_score": 0.115,
+   "DD": 20,
+   "UU": 37,
+   "DU": 11,
+   "UD": 53,
+   "opposing_total": 64,
+   "background": 11836
+  },
+  {
+   "pair": "POU6F1 vs TGIF2",
+   "cell_line": "ESF",
+   "opposing_score": 0.1,
+   "DD": 6,
+   "UU": 11,
+   "DU": 22,
+   "UD": 7,
+   "opposing_total": 29,
+   "background": 12503
+  },
+  {
+   "pair": "ZNF184 vs ZNF770",
+   "cell_line": "HEK293T",
+   "opposing_score": 0.099,
+   "DD": 13,
+   "UU": 5,
+   "DU": 44,
+   "UD": 2,
+   "opposing_total": 46,
+   "background": 12641
+  }
+ ],
+ "page": {
+  "nodes": 811,
+  "links": 2455,
+  "strong": 552
+ }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TF opposition network</title>
+<meta name="claude:search" content="Interactive network of transcription factor knockdowns by cell line. Dashed red links join knockdowns that move shared genes in opposite directions, solid teal links join those that agree. Filter by cell line, search a factor, tap a node to see its partners and shared genes. Gene regulatory network, knockdown connectivity map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6e9e4);--mut:light-dark(#5c4d48,#c3aea6);--op:light-dark(#990f3d,#ff7d9c);--co:light-dark(#0d7680,#54c3cc);--fld:light-dark(#fff4f0,#2a201c);--ln:light-dark(#d9b3a8,#4d3b34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}h2{font-size:22px;line-height:1.2;margin:36px 0 8px}
+p{max-width:68ch;margin:0 0 12px}.mut{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>TAL1 opposes TCF3, RB1 opposes E2F1, and RELA opposes p50 and p52</h1>
+<p id="sub">Each dot is one gene knocked down or knocked out in one cell line. Tap a dot to see its partners.</p>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 8px}
+select,input[type=search],button{font:inherit;color:inherit;background:var(--fld);border:1px solid var(--ln);border-radius:4px;min-height:44px;padding:0 12px}
+select{max-width:230px}input[type=search]{width:150px}label.ck{display:flex;gap:8px;align-items:center;min-height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--co)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.net{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}@media(max-width:800px){.net{grid-template-columns:minmax(0,1fr)}#g{--h:min(46vh,420px)}}
+#g{width:100%;height:var(--h,min(62vh,600px));background:var(--fld);border-radius:6px;display:block;touch-action:pan-y}
+#g text{font:600 13px "Libre Franklin",Arial,sans-serif;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--fld);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:8px}.key svg{vertical-align:middle;margin-right:6px}
+#d h2{margin:0 0 2px}#d ul{list-style:none;margin:10px 0 0;padding:0;max-height:470px;overflow:auto}#d li{border-top:1px solid var(--ln)}
+#d li>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:10px 4px;min-height:44px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}#d li>button:focus-visible{outline:3px solid var(--co)}
+.t{height:6px;grid-column:1/-1;background:var(--ln)}.t i{display:block;height:100%}.gs{padding:0 4px 10px;font-size:14px;overflow-wrap:anywhere}.gs i{font-style:italic}.gs>div{padding:6px 0}.cp{display:block;margin-top:6px;font-size:14px}.box{width:100%;height:110px;margin-top:6px;font:14px monospace;color:inherit;background:var(--fld)}
+</style>
+<div class="bar"><select id="line" aria-label="Cell line"></select><input id="q" type="search" placeholder="Find a gene" aria-label="Find a gene" list="gl"><datalist id="gl"></datalist>
+<button id="bo" aria-pressed="true">Opposing</button><button id="bc" aria-pressed="true">Same direction</button>
+<label class="ck"><input id="cur" type="checkbox" checked>Curated TFs only</label><label class="ck"><input id="weak" type="checkbox" checked>Show weaker links</label></div>
+<div class="net"><div><svg id="g" role="img" aria-label="Network of knockdowns"></svg>
+<div class="key"><span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="var(--op)" stroke-width="3" stroke-dasharray="6 4"/></svg>Opposing: up in one, down in the other</span><span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="var(--co)" stroke-width="3"/></svg>Same direction</span></div><p class="mut" id="cnt"></p></div>
+<div id="d" aria-live="polite"></div></div>
+<h2>Strongest opposing pairs</h2><p class="mut">Curated TFs in the same cell line that pass the display rule. Tap a pair to open it, then copy its gene lists for pathway analysis.</p>
+<style>table{border-collapse:collapse;width:100%;max-width:820px}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--ln)}th{font-size:14px;color:var(--mut)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td button{min-height:36px;font-weight:600}@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}}</style>
+<table><thead><tr><th>Pair</th><th>Cell line</th><th class="n">Opposing genes</th><th class="n">Score</th></tr></thead><tbody id="tb"></tbody></table><button id="mo" style="margin-top:10px">Show all pairs</button>
+<h2>Known complexes mostly behave as expected</h2><p class="mut">Textbook antagonists and partners that could be tested, shown whether or not they fit. Tap a pair to open it.</p>
+<table><thead><tr><th>Pair</th><th>Cell line</th><th class="n">Opposing</th><th class="n">Same</th></tr></thead><tbody id="ta"><tr><th colspan="4">Antagonists: opposing should be higher</th></tr></tbody><tbody id="tp"><tr><th colspan="4">Partners: same should be higher</th></tr></tbody></table>
+<h2>How to read it</h2>
+<p>A score of 0 is the overlap expected by chance and 1 is the largest possible. Below 0 means less overlap than chance. Links join knockdowns in the same cell line only. A pair can score both ways when it shares some genes that oppose and others that agree. The line then takes the colour of the higher score.</p>
+<p>Links are candidates, not discoveries. <span id="ft"></span> The TAL1 and TCF3 link has separate support from a TAL1 add-back experiment.</p>
+<p>K-562 CRISPRi pairs from the same batch are left out because hidden batch effects create false links there. Links between K-562 CRISPRi and other K-562 studies need the same caution.</p>
+<p>Studies with fewer than five knockdowns can't be corrected for batch. Their pairs are ranked against ordinary pairs from other small studies.</p>
+<p class="mut">Source: GPSAdb 3.0 raw counts, CC BY 4.0. Changes are called at 5% FDR and at least 1.5-fold, corrected for shared control samples where possible.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const N=D.nodes.map((n,i)=>({...n,i})),L=D.links.map((l,i)=>({...l,i,op:l.o>l.c}));
+const S=D.summary;$('sub').textContent=`${S.curated_TFs} curated transcription factors and ${S.genes-S.curated_TFs} other regulators, knocked down or out across ${S.cell_lines} cell lines. Each dot is one gene in one line. Tap a dot to see its partners.`;
+const st={line:'JURKAT',o:1,c:1,cur:1,weak:1,sel:N.findIndex(n=>n.f==='TAL1'),open:-1};
+const cnt=d3.rollup(L,v=>v.length,l=>N[l.s].l);
+$('line').innerHTML='<option value="">All cell lines</option>'+[...cnt].sort((a,b)=>b[1]-a[1]).map(([k])=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');
+$('gl').innerHTML=[...new Set(N.map(n=>n.f))].sort().map(f=>`<option value="${esc(f)}">`).join('');
+const svg=d3.select('#g'),root=svg.append('g'),gl=root.append('g'),gn=root.append('g');
+const zoom=d3.zoom().scaleExtent([.2,5]).filter(e=>e.type!=='wheel'||e.ctrlKey||e.metaKey).filter(e=>!(e.touches&&e.touches.length<2)).on('zoom',e=>root.attr('transform',e.transform));svg.call(zoom).on('dblclick.zoom',null);
+let sim;
+const show=l=>(l.op?st.o:st.c)&&(st.weak||l.k)&&(!st.line||N[l.s].l===st.line)&&(!st.cur||(N[l.s].c&&N[l.t].c)||l.s===st.sel||l.t===st.sel);
+function draw(){
+ const ls=L.filter(show),ids=new Set(ls.flatMap(l=>[l.s,l.t]));if(st.sel>=0&&(!st.line||N[st.sel].l===st.line))ids.add(st.sel);
+ const ns=[...ids].map(i=>N[i]),W=$('g').clientWidth,H=$('g').clientHeight,few=ns.length<45;
+ const e=ls.map(l=>({l,source:N[l.s],target:N[l.t],v:Math.max(l.o,l.c)}));
+ if(sim)sim.stop();
+ sim=d3.forceSimulation(ns).force('l',d3.forceLink(e).distance(few?110:55).strength(d=>.15+d.v)).force('c',d3.forceManyBody().strength(few?-420:-90)).force('x',d3.forceX(W/2).strength(.07)).force('y',d3.forceY(H/2).strength(.1)).force('k',d3.forceCollide(few?26:12)).stop();
+ for(let i=0;i<220;i++)sim.tick();
+ const x=d3.extent(ns,n=>n.x),y=d3.extent(ns,n=>n.y),k=ns.length?Math.min(1.6,(W-90)/Math.max(x[1]-x[0],1),(H-70)/Math.max(y[1]-y[0],1)):1;
+ svg.call(zoom.transform,d3.zoomIdentity.translate(W/2-k*(x[0]+x[1])/2||0,H/2-k*(y[0]+y[1])/2||0).scale(k||1));
+ const near=new Set(ls.filter(l=>l.s===st.sel||l.t===st.sel).flatMap(l=>[l.s,l.t])),on=l=>l.s===st.sel||l.t===st.sel;
+ const E=gl.selectAll('line').data(e,d=>d.l.i).join('line').attr('stroke',d=>d.l.op?'var(--op)':'var(--co)').attr('stroke-dasharray',d=>d.l.op?'6 4':null).attr('stroke-width',d=>1+9*d.v).attr('stroke-linecap','butt').attr('opacity',d=>st.sel<0||on(d.l)?.85:.22);
+ const G=gn.selectAll('g').data(ns,d=>d.i).join(en=>{const g=en.append('g').attr('tabindex',0).attr('role','button').style('cursor','pointer');g.append('circle').attr('r',22).attr('fill','transparent');g.append('circle').attr('class','v');g.append('text').attr('text-anchor','middle').attr('dy',-13);return g})
+  .attr('aria-label',d=>d.f+' in '+d.l).on('click',(ev,d)=>pick(d.i)).on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(d.i)}});
+ G.select('.v').attr('r',d=>d.i===st.sel?11:7).attr('fill',d=>d.i===st.sel?'var(--ink)':d.c?'var(--mut)':'var(--fld)').attr('stroke','var(--ink)').attr('stroke-width',1.5);
+ G.select('text').text(d=>few||d.i===st.sel||near.has(d.i)||k>.9?d.f:'');G.attr('opacity',d=>st.sel<0||d.i===st.sel||near.has(d.i)?1:.55);
+ const pos=()=>{E.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);G.attr('transform',d=>`translate(${d.x},${d.y})`)};pos();
+ G.call(d3.drag().clickDistance(6).on('drag',(ev,d)=>{d.x=ev.x;d.y=ev.y;pos()}));
+ $('cnt').textContent=`${ns.length} knockdowns, ${ls.length} links shown. Drag dots to rearrange; pinch, or Ctrl and scroll, to zoom. Hollow dots are regulators that are not curated TFs.`;detail();
+}
+function detail(){
+ const n=N[st.sel];if(!n){$('d').innerHTML='<h2>No knockdown selected</h2><p>Tap a dot, or find a gene above.</p>';return}
+ const ls=L.filter(l=>(l.s===n.i||l.t===n.i)&&(l.op?st.o:st.c)&&(st.weak||l.k)).sort((a,b)=>Math.max(b.o,b.c)-Math.max(a.o,a.c));
+ $('d').innerHTML=`<h2>${esc(n.f)}</h2><p class="mut">${esc(n.l)}, ${esc(n.m)}, dataset ${esc(n.d)}. ${n.u} genes up, ${n.w} down.</p>`+(ls.length?'<ul>'+ls.map(l=>{const f=l.s===n.i,p=N[f?l.t:l.s],v=Math.max(l.o,l.c),k=f?[0,1,2,3]:[1,0,2,3],T=[`${n.f} loss up, ${p.f} loss down`,`${n.f} loss down, ${p.f} loss up`,'Down in both','Up in both'];
+  return `<li><button data-l="${l.i}" aria-expanded="${st.open===l.i}"><b>${esc(p.f)}</b><span>${l.op?'Opposing':'Same direction'} ${v.toFixed(2)}${Math.min(l.o,l.c)>=.08?`, ${l.op?'same direction':'opposing'} ${Math.min(l.o,l.c).toFixed(2)}`:''}</span><span class="t"><i style="width:${Math.min(100,v*100)}%;background:var(--${l.op?'op':'co'})"></i></span></button>`+(st.open===l.i?`<div class="gs">${k.map((j,i)=>`<div><b>${esc(T[i])}: ${l.n[j]}</b>${l.g[j].length?(l.n[j]>8?' such as <i>':' <i>')+l.g[j].slice(0,8).map(esc).join(', ')+'</i>':''}${l.f&&l.n[j]?` <button class="cp" data-c="${l.i},${j}">Copy ${l.n[j]} gene${l.n[j]>1?'s':''}</button>`:''}</div>`).join('')}</div>`:'')+'</li>'}).join('')+'</ul>':'<p>No links under these filters.</p>');
+}
+const pick=(i,open=-1)=>{st.sel=i;st.open=open;if(st.line&&N[i].l!==st.line){st.line=N[i].l}sync();draw()};
+const sync=()=>{$('line').value=st.line;$('cur').checked=!!st.cur;$('weak').checked=!!st.weak;$('bo').setAttribute('aria-pressed',!!st.o);$('bc').setAttribute('aria-pressed',!!st.c)};
+$('d').addEventListener('click',async e=>{const c=e.target.closest('[data-c]');if(c){const[i,j]=c.dataset.c.split(',').map(Number),x=L[i].g[j].join('\n');try{await navigator.clipboard.writeText(x);c.textContent='Copied'}catch{const a=document.createElement('textarea');a.className='box';a.readOnly=true;a.value=x;a.setAttribute('aria-label','Gene list');c.replaceWith(a);a.select()}return}const b=e.target.closest('[data-l]');if(b){const i=+b.dataset.l;st.open=st.open===i?-1:i;detail();$('d').querySelector(`[data-l="${i}"]`)?.focus()}});
+$('line').addEventListener('change',e=>{st.line=e.target.value;if(st.line&&(st.sel<0||N[st.sel].l!==st.line))st.sel=-1;draw()});
+$('bo').addEventListener('click',()=>{st.o^=1;sync();draw()});$('bc').addEventListener('click',()=>{st.c^=1;sync();draw()});
+for(const k of['cur','weak'])$(k).addEventListener('change',e=>{st[k]=+e.target.checked;draw()});
+$('q').addEventListener('change',e=>{const v=e.target.value.trim().toUpperCase(),h=N.filter(n=>n.f.toUpperCase()===v);if(!v)return;if(!h.length){$('d').innerHTML=`<h2>${esc(v)}</h2><p>No knockdown of this gene has a link in this network.</p>`;return}pick((h.find(n=>n.l===st.line)||h[0]).i)});
+const tp=L.filter(l=>l.k&&l.op&&N[l.s].c&&N[l.t].c).sort((a,b)=>b.o-a.o),rows=n=>{$('tb').innerHTML=tp.slice(0,n).map(l=>`<tr><td><button data-p="${l.i}">${esc(N[l.s].f)} and ${esc(N[l.t].f)}</button></td><td>${esc(N[l.s].l)}</td><td class="n">${l.n[0]+l.n[1]}</td><td class="n">${l.o.toFixed(2)}</td></tr>`).join('');$('mo').hidden=n>=tp.length;$('mo').textContent=`Show all ${tp.length} pairs`};rows(12);$('mo').addEventListener('click',()=>rows(1e9));
+for(const[k,b]of[['antagonists','ta'],['partners','tp']])$(b).insertAdjacentHTML('beforeend',L.filter(l=>l.q===k).sort((a,b)=>k==='partners'?(b.c-b.o)-(a.c-a.o):(b.o-b.c)-(a.o-a.c)).map(l=>`<tr><td><button data-p="${l.i}">${esc(N[l.s].f)} and ${esc(N[l.t].f)}</button></td><td>${esc(N[l.s].l)}</td><td class="n">${l.o.toFixed(2)}</td><td class="n">${l.c.toFixed(2)}</td></tr>`).join(''));
+$('ft').textContent=`${S.passed.length} of ${S.tested.toLocaleString('en')} pairs pass a strict 10% false-discovery test. Across pairs tested in several cell lines, ${S.repeat.observed} oppose in every one, against ${Math.round(S.repeat.chance)} expected by chance.`;
+for(const id of['tb','ta','tp'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const l=L[+b.dataset.p];pick(l.s,l.i);$('g').scrollIntoView({block:'center'})}});
+const h=self.claude?.hot;h?.snapshot?.(()=>st);const go=d=>{if(d&&'sel'in d)Object.assign(st,d);sync();draw();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}})};h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
