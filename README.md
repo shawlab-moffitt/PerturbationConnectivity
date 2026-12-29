@@ -2,7 +2,7 @@
 
 Which regulators oppose each other? This project compares gene knockdowns and knockouts from GPSAdb and sorts shared genes into four levels: DD, UU, DU and UD.
 
-Open `index.html` for the results, gene sets and downloads. Two scripts rebuild everything from raw read counts.
+Open `index.html` for the results, gene sets and downloads. Two scripts rebuild everything from raw read counts. `methods.html` explains the analysis step by step, and `related.html` compares it with published studies.
 
 ## Run it
 
@@ -36,13 +36,107 @@ These are in `downloads/` in the repository, and in `gene_sets/` inside the resu
 |---|---|
 | `data/gpsadb/` | GPSAdb 2026.10.22, https://doi.org/10.5281/zenodo.23585244, CC BY 4.0. Checksums are verified on every run. |
 | `data/reference/hs_hgnc_tfs.txt`, `hs_hgnc_curated_tfs.txt` | TF lists from the aertslab/pySCENIC repository. Local copies are used when present. |
+| `data/interactions/` | Protein interactions and complexes, fetched by `scripts/fetch_interactions.py`. Not needed for the results above. |
+| `data/chipseq/` | ChIP-Atlas gene-level binding, fetched by `scripts/fetch_chipseq.py`. Not needed for the results above. |
+
+### Protein interactions
+
+`python scripts/fetch_interactions.py` downloads BioGRID, IntAct, UniProt, STRING,
+CORUM, Lit-BM and HuRI, and writes two tables to `data/interactions/`:
+
+- `human_pairs.csv` — one row per gene pair, one column per source, with experiment
+  counts where the source gives them and the names of any complex holding both.
+
+Only experimentally measured physical interactions are kept. BioGRID is filtered to
+`Experimental System Type = physical`, which drops its genetic interactions. IntAct is
+filtered to the physical PSI-MI evidence classes — direct interaction (MI:0407),
+physical association (MI:0915) and association (MI:0914) — and rows whose detection
+method is prediction, interolog mapping or inference by author or curator are dropped.
+Colocalization and genetic interactions are not interactions and are left out. STRING
+contributes its experimental channel alone, from the detailed physical-subnetwork file;
+the combined score is never used, because it folds in text-mining and curated-database
+transfer. The column is named `string_experimental` to say so, and the parser raises if
+the file turns out to carry no per-channel scores. Lit-BM and HuRI would also qualify as
+experimental binary evidence, but interactome-atlas.org serves a certificate for another
+host, so their columns stay empty unless the run is given `--allow-bad-cert`.
+Complex Portal and CORUM are manually curated from experiments but record co-complex
+membership rather than a measured binary contact, so they stay in their own columns and
+the site counts them separately.
+- `human_self.csv` — genes that bind themselves, and the UniProt subunit text, which
+  is where homodimers are stated.
+
+`sources.json` records each file's size, SHA-256 and the day it was fetched. A source
+that fails to download is recorded there and the rest still run. Each site sets its own
+licence; check them before redistributing anything derived from these files.
+
+### ChIP-seq binding
+
+Expression alone cannot say whether a pair opposes because both regulators sit on the
+same genes or because one holds the other away from them. Binding can. ChIP-Atlas
+publishes, for each antigen, the genes bound within a set distance of the TSS, one
+column per experiment, so this needs no peak files.
+
+```
+python scripts/fetch_chipseq.py --tfs TAL1,TCF3,TCF12,GATA3,LMO1,RUNX1,MYB,ARID5B
+python scripts/fetch_chipseq.py                 # every regulator in the network
+```
+
+The regulators and cell lines come from `results/reproduced/TF_network/nodes.csv`, so
+the selection follows the run rather than a list kept by hand. Outputs in `data/chipseq/`:
+
+- `chip_binding.csv.gz` — one row per gene, regulator, experiment and cell type, with
+  the binding score and the matching network cell line where there is one.
+- `chip_coverage.csv` — experiments per regulator and cell line, which is what decides
+  whether a given pair can be asked about at all.
+
+Coverage is the limit, not the download size. Of 1,254 regulator-by-cell-line nodes,
+212 have ChIP-seq for that regulator in that same cell line, and only 892 of 7,860 pair
+results have both partners covered; 363 of the 443 cell lines have none. K-562, Hep G2,
+MCF7, HeLa, Jurkat, T-47D and GM12878 carry nearly all of it. Those counts come from the
+GTRD catalogue; ChIP-Atlas is larger and more recent, so `chip_coverage.csv` supersedes
+them once it has been built.
+
+`--distance` sets the TSS window in kb (1, 5 or 10; default 5). `--peaks` fetches the
+peak BED for named experiments when the gene-level call is not enough. Parsing always
+uses every table in `data/chipseq/target/`, whatever `--tfs` limited the downloading to.
+
+### Outside support on the network
+
+`python scripts/evidence_layer.py` joins every scored pair to ChIP-seq coverage and
+to protein-interaction evidence, writing `results/reproduced/TF_network/edge_evidence.csv`
+and a compact `edge_evidence.json` that `build_site.py` bakes into `network.html`.
+Visitors therefore need neither database: the published page carries the answer, about
+44 KB gzipped. If the file is absent the build simply omits the layer and the page
+works as before, so the pipeline stays runnable without the 1.7 GB of downloads.
+
+ChIP-seq support is recorded at two scopes, because they are different claims:
+both partners assayed in the pair's own cell line, which is the one worth acting on,
+and both assayed in some human cell type, which only says the reagents exist. Protein
+evidence is split three ways: experiments that tested a binary interaction, membership
+of a curated complex, and STRING's physical score, which includes predictions and is
+never counted as an experiment. The network offers each as a filter and draws a halo
+on links that have binding in the same line or a real interaction.
+
+Of 7,860 pairs, 4,997 have some support: 892 bound in their own cell line, 4,468 bound
+somewhere, 1,467 with interaction experiments, 44 sharing a curated complex, and 232
+resting on STRING alone. Those counts come from the GTRD catalogue and will change once
+`fetch_chipseq.py` has run, since `evidence_layer.py` prefers `chip_coverage.csv`.
+
+**A correction.** Until 2026-12-29 `parse_string` selected the symbol alias with a
+substring test, `"Ensembl_HGNC" in source`, and kept the first match. The alias file
+carries 21 sources beginning that way, among them `entrez_id`, `omim_id`, `ccds_id`
+and `enzyme_id`, so every STRING protein was keyed to a number or an enzyme name and
+`string_physical` was 0 for every real gene pair. Any analysis run against the earlier
+`human_pairs.csv` used BioGRID, IntAct, UniProt and Complex Portal only, whatever its
+source counts reported. The parser now matches `Ensembl_HGNC_symbol` exactly, with
+ranked fallbacks, and raises if the resulting symbols still look like identifiers.
 
 ## Method
 
 1. **Differential expression:** moderated t-test on log counts, 5% FDR and at least 1.5-fold, protein-coding genes.
 2. **Control correction:** the control samples as a group differ from every knockdown in a batch, which makes unrelated knockdowns look alike. In batches of five or more, each knockdown is compared with the median of the others. Smaller batches can't be corrected this way, so their pairs are ranked against ordinary pairs from other small studies.
 3. **Levels:** DD, UU, DU and UD are counted for each pair. The target genes themselves are left out.
-4. **Chance level:** a null that keeps each list size and each gene's response frequency.
+4. **Chance level:** expected overlap from list sizes. For pairs with no shared controls, it also keeps each gene's response frequency.
 5. **Steps:** K-562 and Hep G2 matrices, then TAL1 and E-proteins in Jurkat, then the TF network.
 
 ## Reproducibility

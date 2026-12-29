@@ -88,6 +88,16 @@
    "as_predicted": 37
   }
  },
+ "antagonism_example": {
+  "genes": 11771,
+  "UD": 141,
+  "DD": 15,
+  "up_elsewhere": 266,
+  "down_elsewhere": 154,
+  "score": 2.403933237590206,
+  "low": 1.5951562717181518,
+  "high": 3.2127102034622603
+ },
  "top_antagonist_pair": [
   "TAL1",
   "TCF3",
@@ -109,6 +119,15 @@
   "curated_TFs": 327,
   "curated_nodes": 823,
   "cell_lines": 443
+ },
+ "funnel": {
+  "all_datasets": 7665,
+  "loss_of_function": 7485,
+  "regulators": 2432,
+  "target_fell": 1760,
+  "nodes": 1254,
+  "nodes_corrected": 145,
+  "protein_coding_genes": 19951
  },
  "small_study_null": {
   "pairs": 1415,
@@ -133,6 +152,30 @@
    false
   ]
  ],
+ "pairs_by_design": {
+  "no shared controls": 7671,
+  "corrected batch": 124,
+  "small batch": 65
+ },
+ "null_sizes": {
+  "corrected batch": 1615,
+  "small batch": 1415,
+  "no shared controls": 774518
+ },
+ "pair_example": {
+  "genes": 11840,
+  "A_up": 510,
+  "A_down": 198,
+  "B_up": 563,
+  "B_down": 661,
+  "UD": 141,
+  "DU": 22,
+  "DD": 16,
+  "UU": 100,
+  "opposing": 0.1867041351446459,
+  "same": 0.11995813533496252,
+  "p_opposing": 0.10705445544554455
+ },
  "small_batch_scan": {
   "pairs": 65,
   "FDR10_opposing": 0,

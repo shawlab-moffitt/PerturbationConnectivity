@@ -477,6 +477,10 @@ def step_tal1(st, out, S):
     sc = pd.DataFrame(rows).sort_values(["correction", "antagonism_score_log2OR"], ascending=[True, False])
     save(sc.round(4), f / "jurkat_antagonism_scores.csv", index=False)
     top = sc[(sc.correction == "batch_corrected")].iloc[0]
+    x = sc[(sc.correction == "batch_corrected") & (sc.lost_gene_A == "TAL1") & (sc.activator_B == "TCF3")].iloc[0]
+    v, w = cl["batch_corrected", "TAL1", "TCF3"]
+    S["antagonism_example"] = dict(genes=len(g), UD=int(x.UD), DD=int(x.DD), up_elsewhere=int(((v == 1) & (w == 0)).sum()), down_elsewhere=int(((v == -1) & (w == 0)).sum()),
+                                   score=float(x.antagonism_score_log2OR), low=float(x.CI95_low), high=float(x.CI95_high))
     S["top_antagonist_pair"] = [top.lost_gene_A, top.activator_B, round(top.antagonism_score_log2OR, 3), round(top.CI95_low, 3), round(top.CI95_high, 3)]
 
     # 2d. gene score: weaker of the TAL1 and E-protein effects, positive when they oppose
@@ -580,6 +584,7 @@ def step_network(st, out, S):
         call.append(s)
         eff.append(l.astype(np.float32))
     K = pd.DataFrame(rows)
+    fell = len(K)
     K["i"] = range(len(K))
     K = K[(K.nU >= 30) & (K.nD >= 30)].sort_values("tt").drop_duplicates(["TF", "line"]).sort_values(["line", "TF"]).reset_index(drop=True)
     X, F = np.stack([call[i] for i in K.i]), np.stack([eff[i] for i in K.i])
@@ -589,6 +594,8 @@ def step_network(st, out, S):
     n = len(K)
     S["network"] = dict(nodes=n, genes=int(K.TF.nunique()), curated_TFs=int(K.TF[K.curated_TF].nunique()), curated_nodes=int(K.curated_TF.sum()),
                         cell_lines=int(K.line.nunique()))
+    S["funnel"] = dict(all_datasets=len(st.meta), loss_of_function=len(m), regulators=len(cand), target_fell=fell, nodes=n,
+                       nodes_corrected=int((K.correction == "peers").sum()), protein_coding_genes=len(st.G))
     W = (X != 9).astype(np.float32)
     g = (W.sum(0) >= .3 * n) & (((X == 1) | (X == -1)).sum(0) >= 2)
     XF = np.where(g, X, 9)                             # all genes, untested ones marked 9
@@ -691,6 +698,15 @@ def step_network(st, out, S):
     E["known"] = [known_relation(a_, b_) for a_, b_ in zip(E.A, E.B)]
     # K-562 CRISPRi pairs within one batch show hidden block structure, so they are left out
     E = E[~E.block].drop(columns="block").reset_index(drop=True)
+    S["pairs_by_design"] = {k_: int(v_) for k_, v_ in E["mode"].value_counts().items()}
+    S["null_sizes"] = {"corrected batch": len(N1), "small batch": len(N3), "no shared controls": len(N2)}
+    x = E[(E.A == "TAL1") & (E.B == "TCF3") & (E.line == "JURKAT")]
+    if len(x):                                         # the worked example on the methods page
+        x = x.iloc[0]
+        u, v = same_batch(K.Dataset[x.i], K.Dataset[x.j])[6][:2]
+        u, v = u[u != 9], v[v != 9]
+        S["pair_example"] = dict(genes=len(u), A_up=int((u == 1).sum()), A_down=int((u == -1).sum()), B_up=int((v == 1).sum()), B_down=int((v == -1).sum()),
+                                 UD=int(x.UD), DU=int(x.DU), DD=int(x.DD), UU=int(x.UU), opposing=float(x.opp), same=float(x.conc), p_opposing=float(x.p_opp))
     x = E[E["mode"] == "small batch"]
     S["small_batch_scan"] = dict(pairs=len(x), FDR10_opposing=int((bh(x.p_opp.values) < .1).sum()) if len(x) else 0,
                                  top=x.sort_values("p_opp").head(12)[["A", "B", "line", "opp", "conc", "p_opp"]].round(3).values.tolist())
