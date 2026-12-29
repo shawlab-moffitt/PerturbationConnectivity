@@ -152,7 +152,7 @@ for template, name in (("site_template.html", "index.html"), ("methods_template.
     (OUT / name).write_text(page)
 
 (OUT / "scripts").mkdir(exist_ok=True)
-for f in ("perturbation_connectivity.py", "build_site.py", "fetch_interactions.py", "fetch_chipseq.py", "evidence_layer.py", "network_template.html", "site_template.html", "methods_template.html", "related_template.html", "requirements.txt"):
+for f in ("perturbation_connectivity.py", "build_site.py", "fetch_interactions.py", "fetch_chipseq.py", "fetch_motifs.py", "evidence_layer.py", "network_template.html", "site_template.html", "methods_template.html", "related_template.html", "requirements.txt"):
     if (OUT / "scripts" / f).resolve() != (HERE / f).resolve():
         shutil.copyfile(HERE / f, OUT / "scripts" / f)
 if OUT != ROOT:

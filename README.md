@@ -38,6 +38,7 @@ These are in `downloads/` in the repository, and in `gene_sets/` inside the resu
 | `data/reference/hs_hgnc_tfs.txt`, `hs_hgnc_curated_tfs.txt` | TF lists from the aertslab/pySCENIC repository. Local copies are used when present. |
 | `data/interactions/` | Protein interactions and complexes, fetched by `scripts/fetch_interactions.py`. Not needed for the results above. |
 | `data/chipseq/` | ChIP-Atlas gene-level binding, fetched by `scripts/fetch_chipseq.py`. Not needed for the results above. |
+| `data/motifs/` | JASPAR binding profiles and pairwise motif similarity, fetched by `scripts/fetch_motifs.py`. Not needed for the results above. |
 
 ### Protein interactions
 
@@ -116,6 +117,34 @@ evidence is split three ways: experiments that tested a binary interaction, memb
 of a curated complex, and STRING's physical score, which includes predictions and is
 never counted as an experiment. The network offers each as a filter and draws a halo
 on links that have binding in the same line or a real interaction.
+
+### Motif similarity
+
+`python scripts/fetch_motifs.py` downloads the JASPAR 2026 CORE vertebrate profiles
+(336 KB) and scores every pair of regulators, writing `data/motifs/motif_similarity.csv`.
+Two factors that recognise the same sequence can compete for the same sites; two that
+oppose each other without a shared motif must be doing it some other way, through
+sequestration or a shared cofactor. Binding data cannot separate those, and neither can
+expression. This can.
+
+The score is the mean per-column Pearson correlation between the two position frequency
+matrices, over the best gapless alignment — every offset with at least four overlapping
+columns, on both strands — divided by the length of the longer matrix, so a short match
+inside a long motif cannot reach 1.
+
+The 0.55 cut-off was set against pairs whose answer is known, not chosen for roundness.
+Above it: TCF3/TCF12 1.00, NFKB1/NFKB2 0.84, E2F1/E2F2 0.84, MAX/MYC 0.78, MLX/MLXIP
+0.60, NFKB1/RELA 0.59, RELA/RELB 0.57. Below it: GATA3/TCF3 0.36, TAL1/GATA3 0.34,
+TP53/TCF3 0.21, RELA/GATA3 0.13. That is the 96th percentile of the 36,856 pairs scored.
+
+Two limits. JASPAR covers sequence-specific TFs, so 272 of our 475 regulators have a
+profile and the rest show a dash rather than a no — BCLAF1, SSRP1 and the other
+machinery that tops the Hep G2 and K-562 rows have none. And the correlation has a
+blind spot: a factor whose profile is a composite of two half-sites scores low against
+either partner alone, so TAL1/TCF3 reaches only 0.44 and GATA1/TAL1 only 0.29 despite
+both being real E-box partnerships, because TAL1's profiles carry a GATA half-site.
+JASPAR's own dimer profiles catch these — 24 pairs here, TAL1::TCF3 among them — and
+that rule overrides the correlation rather than adding to it.
 
 Of 7,860 pairs, 4,997 have some support: 892 bound in their own cell line, 4,468 bound
 somewhere, 1,467 with interaction experiments, 44 sharing a curated complex, and 232

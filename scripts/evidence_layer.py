@@ -33,6 +33,7 @@ PROJ = os.path.normpath(os.path.join(HERE, ".."))
 NET = os.path.join(PROJ, "results", "reproduced", "TF_network")
 CHIP = os.path.join(PROJ, "data", "chipseq")
 INT = os.path.join(PROJ, "data", "interactions")
+MOT = os.path.join(PROJ, "data", "motifs")
 
 norm = lambda s: re.sub(r"[^A-Z0-9]", "", str(s).upper())
 EXPERIMENT = ("biogrid_experiments", "intact_experiments", "uniprot_binary", "lit_bm", "huri")
@@ -124,6 +125,21 @@ def ppi_for(genes):
     return pairs, selves
 
 
+def motifs_for(genes):
+    """Pairwise motif similarity, from fetch_motifs.py. Empty if it has not run."""
+    sim = {}
+    path = os.path.join(MOT, "motif_similarity.csv")
+    if not os.path.exists(path):
+        return sim, None
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            a, b = r["gene_A"], r["gene_B"]
+            if a in genes and b in genes:
+                sim[tuple(sorted((a, b)))] = (float(r["similarity"]), int(r["shared"]),
+                                              r.get("dimer_profile", ""))
+    return sim, path
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -144,6 +160,12 @@ def main():
     print(f"protein interactions: {len(ppi)} pairs among these regulators, "
           f"{len(selves)} that bind themselves")
 
+    motif, mpath = motifs_for(genes)
+    if mpath:
+        print(f"motif similarity: {len(motif)} pairs scored among these regulators")
+    else:
+        print("motif similarity: no motif_similarity.csv -- run fetch_motifs.py")
+
     rows, index = [], {}
     for e in edges:
         a, b, line = e["A"], e["B"], e["line"]
@@ -151,17 +173,24 @@ def main():
         caa, cab = anywhere.get(a, 0), anywhere.get(b, 0)
         scope = "line" if (cla and clb) else "any" if (caa and cab) else ""
         ev = ppi.get(tuple(sorted((a, b))), {})
-        if not (scope or ev):
+        mo = motif.get(tuple(sorted((a, b))))
+        if not (scope or ev or mo):
             continue
         rows.append(dict(A=a, B=b, line=line, chip_line_A=cla, chip_line_B=clb,
                          chip_any_A=caa, chip_any_B=cab, chip_scope=scope,
                          ppi_experiments=ev.get("exp", 0), ppi_complex=ev.get("cx", 0),
                          ppi_string=ev.get("string", 0), ppi_sources=ev.get("sources", 0),
                          complex_names=ev.get("names", ""),
-                         homodimer_A=selves.get(a, 0), homodimer_B=selves.get(b, 0)))
+                         homodimer_A=selves.get(a, 0), homodimer_B=selves.get(b, 0),
+                         motif_similarity=round(mo[0], 3) if mo else "",
+                         motif_shared=mo[1] if mo else "",
+                         dimer_profile=mo[2] if mo else ""))
         index[f"{a}|{b}|{line}"] = [cla, clb, caa, cab, ev.get("exp", 0), ev.get("cx", 0),
                                     ev.get("string", 0), selves.get(a, 0), selves.get(b, 0),
-                                    ev.get("names", "")]
+                                    ev.get("names", ""),
+                                    mo[1] if mo else -1,              # 1 shared, 0 not, -1 unknown
+                                    round(mo[0], 2) if mo else 0,
+                                    1 if (mo and mo[2]) else 0]
 
     out = os.path.join(NET, "edge_evidence.csv")
     with open(out, "w", newline="") as f:
@@ -173,7 +202,10 @@ def main():
                 chip_any=sum(1 for r in rows if r["chip_scope"] in ("line", "any")),
                 ppi_experiment=sum(1 for r in rows if r["ppi_experiments"]),
                 ppi_complex=sum(1 for r in rows if r["ppi_complex"]),
-                ppi_string_only=sum(1 for r in rows if r["ppi_string"] and not r["ppi_experiments"] and not r["ppi_complex"]))
+                ppi_string_only=sum(1 for r in rows if r["ppi_string"] and not r["ppi_experiments"] and not r["ppi_complex"]),
+                motif_source=os.path.basename(mpath) if mpath else "",
+                motif_scored=sum(1 for r in rows if r["motif_shared"] != ""),
+                motif_shared=sum(1 for r in rows if r["motif_shared"] == 1))
     with open(os.path.join(NET, "edge_evidence.json"), "w") as f:
         json.dump(dict(meta=meta, edges=index), f, separators=(",", ":"), sort_keys=True)
 
